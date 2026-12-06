@@ -19,7 +19,7 @@ namespace MediaTip
             StartPosition = FormStartPosition.CenterScreen;
             MaximizeBox = false;
             MinimizeBox = false;
-            ClientSize = new Size(620, 420);
+            ClientSize = new Size(620, 470);
 
             Label label = new Label();
             label.Text = "Folders to scan (one per line):";
@@ -33,9 +33,27 @@ namespace MediaTip
             folderBox.Text = string.Join("\r\n", settings.Roots.ToArray());
             Controls.Add(folderBox);
 
+            CheckBox readTags = new CheckBox();
+            readTags.Text = "Read music tags (artist, album, genre, title)";
+            readTags.Checked = settings.ReadTags;
+            readTags.SetBounds(16, 356, 330, 24);
+            Controls.Add(readTags);
+
+            Label refreshLabel = new Label();
+            refreshLabel.Text = "Auto refresh (seconds, 0 = off):";
+            refreshLabel.SetBounds(360, 356, 170, 22);
+            Controls.Add(refreshLabel);
+
+            NumericUpDown refreshBox = new NumericUpDown();
+            refreshBox.Minimum = 0;
+            refreshBox.Maximum = 3600;
+            refreshBox.Value = Math.Max(0, Math.Min(3600, settings.RefreshSeconds));
+            refreshBox.SetBounds(535, 353, 60, 24);
+            Controls.Add(refreshBox);
+
             Button add = new Button();
             add.Text = "Add folder...";
-            add.SetBounds(16, 360, 140, 28);
+            add.SetBounds(16, 400, 140, 28);
             add.Click += delegate
             {
                 using (FolderBrowserDialog dialog = new FolderBrowserDialog())
@@ -52,7 +70,7 @@ namespace MediaTip
 
             Button ok = new Button();
             ok.Text = "OK";
-            ok.SetBounds(400, 360, 90, 28);
+            ok.SetBounds(400, 400, 90, 28);
             ok.Click += delegate
             {
                 List<string> roots = new List<string>();
@@ -65,6 +83,8 @@ namespace MediaTip
                     }
                 }
                 settings.Roots = roots;
+                settings.ReadTags = readTags.Checked;
+                settings.RefreshSeconds = (int)refreshBox.Value;
                 settings.Save();
                 DialogResult = DialogResult.OK;
                 Close();
@@ -73,7 +93,7 @@ namespace MediaTip
 
             Button cancel = new Button();
             cancel.Text = "Cancel";
-            cancel.SetBounds(500, 360, 90, 28);
+            cancel.SetBounds(500, 400, 90, 28);
             cancel.DialogResult = DialogResult.Cancel;
             Controls.Add(cancel);
 

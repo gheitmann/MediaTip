@@ -10,10 +10,14 @@ namespace MediaTip
         private const string Section = "MediaTip";
 
         internal List<string> Roots { get; set; }
+        internal bool ReadTags { get; set; }
+        internal int RefreshSeconds { get; set; }
 
         internal MediaTipSettings()
         {
             Roots = new List<string>();
+            ReadTags = true;
+            RefreshSeconds = 0;
             AddDefault(Environment.SpecialFolder.MyVideos);
             AddDefault(Environment.SpecialFolder.MyMusic);
             AddDefault(Environment.SpecialFolder.MyPictures);
@@ -52,6 +56,8 @@ namespace MediaTip
                             settings.Roots = roots;
                         }
                     }
+                    settings.ReadTags = reader.GetValueAsBool(Section, "readTags", settings.ReadTags);
+                    settings.RefreshSeconds = reader.GetValueAsInt(Section, "refreshSeconds", settings.RefreshSeconds);
                 }
             }
             catch
@@ -65,6 +71,8 @@ namespace MediaTip
             using (Settings writer = new MPSettings())
             {
                 writer.SetValue(Section, "roots", string.Join("\n", Roots.ToArray()));
+                writer.SetValueAsBool(Section, "readTags", ReadTags);
+                writer.SetValue(Section, "refreshSeconds", RefreshSeconds);
             }
         }
     }
