@@ -62,6 +62,13 @@ namespace MediaTip
 
         private void BuildRows()
         {
+            GUIPropertyManager.SetProperty("#MediaTip.Videos", scan.Videos.ToString());
+            GUIPropertyManager.SetProperty("#MediaTip.Music", scan.Music.ToString());
+            GUIPropertyManager.SetProperty("#MediaTip.Pictures", scan.Pictures.ToString());
+            GUIPropertyManager.SetProperty("#MediaTip.Other", scan.Other.ToString());
+            GUIPropertyManager.SetProperty("#MediaTip.TotalFiles", (scan.Videos + scan.Music + scan.Pictures + scan.Other).ToString());
+            GUIPropertyManager.SetProperty("#MediaTip.TotalSize", MediaScanner.FormatSize(scan.TotalBytes));
+            GUIPropertyManager.SetProperty("#MediaTip.Duplicates", scan.Duplicates.Count.ToString());
             rows = new List<ReportRow>();
             rows.Add(new ReportRow("Videos: " + scan.Videos, "Video files: " + scan.Videos));
             rows.Add(new ReportRow("Music: " + scan.Music, "Audio files: " + scan.Music));
