@@ -1,0 +1,97 @@
+{
+  "name": "MediaTip",
+  "id": "6c1f0a52-8b44-4a71-9c3d-5e2f7a9b0c14",
+  "version": [
+    2,
+    1,
+    0,
+    0
+  ],
+  "author": "Backdrop project",
+  "homepage": "https://github.com/gheitmann/MediaTip",
+  "forum_page": "https://github.com/gheitmann/MediaTip",
+  "description": "Library statistics, media integrity report and now-playing information.",
+  "release_date": "2026-12-10T00:00:00",
+  "files": [
+    {
+      "local": "dist/MediaTip.dll",
+      "dest": "%Plugins%\\Windows\\MediaTip.dll"
+    },
+    {
+      "local": "Skins/Apollo/MediaTip.xml",
+      "dest": "%Skin%\\Apollo\\MediaTip.xml"
+    },
+    {
+      "local": "Skins/Apollo/MediaTipOverlay.xml",
+      "dest": "%Skin%\\Apollo\\MediaTipOverlay.xml"
+    },
+    {
+      "local": "Skins/Backdrop/MediaTip.xml",
+      "dest": "%Skin%\\Backdrop\\MediaTip.xml"
+    },
+    {
+      "local": "Skins/Backdrop/MediaTipOverlay.xml",
+      "dest": "%Skin%\\Backdrop\\MediaTipOverlay.xml"
+    },
+    {
+      "local": "Skins/DefaultWideHD/MediaTip.xml",
+      "dest": "%Skin%\\DefaultWideHD\\MediaTip.xml"
+    },
+    {
+      "local": "Skins/DefaultWideHD/MediaTipOverlay.xml",
+      "dest": "%Skin%\\DefaultWideHD\\MediaTipOverlay.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080/MediaTip.xml",
+      "dest": "%Skin%\\PureVisionHD 1080\\MediaTip.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080/MediaTipOverlay.xml",
+      "dest": "%Skin%\\PureVisionHD 1080\\MediaTipOverlay.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080 XMAS 2025/MediaTip.xml",
+      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MediaTip.xml"
+    },
+    {
+      "local": "Skins/PureVisionHD 1080 XMAS 2025/MediaTipOverlay.xml",
+      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MediaTipOverlay.xml"
+    },
+    {
+      "local": "Skins/Titan/MediaTip.xml",
+      "dest": "%Skin%\\Titan\\MediaTip.xml"
+    },
+    {
+      "local": "Skins/Titan/MediaTipOverlay.xml",
+      "dest": "%Skin%\\Titan\\MediaTipOverlay.xml"
+    },
+    {
+      "local": "Skins/Generic/MediaTip.xml",
+      "dest": "%Skin%\\[DEFAULT]\\MediaTip.xml",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    },
+    {
+      "local": "Skins/Generic/MediaTipOverlay.xml",
+      "dest": "%Skin%\\[DEFAULT]\\MediaTipOverlay.xml",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    },
+    {
+      "local": "Skins/Generic/Media/MediaTip_focus.png",
+      "dest": "%Skin%\\[DEFAULT]\\Media\\MediaTip_focus.png",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    },
+    {
+      "local": "Skins/Generic/Media/MediaTip_panel.png",
+      "dest": "%Skin%\\[DEFAULT]\\Media\\MediaTip_panel.png",
+      "type": "GenericSkinFile",
+      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "update": "NeverOverwrite"
+    }
+  ]
+}

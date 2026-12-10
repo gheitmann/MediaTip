@@ -1,0 +1,28 @@
+# Changelog
+
+## 2.1.0 – 2026-12-10
+
+### Fixed
+
+- The library scan runs on a worker thread and is published back to the UI
+  thread with `GUIWindowManager.SendThreadCallback`. Enumerating every media
+  folder on the render thread froze MediaPortal for seconds to minutes on a
+  real library.
+- A scan that is still running when the window closes no longer touches the
+  destroyed window.
+
+### Added
+
+- `#MediaTip.Station` – TV channel or radio station of the current playback.
+- `#MediaTip.DirectoryName`, `#MediaTip.DirectorySize`,
+  `#MediaTip.DirectoryFileCount` – folder of the currently playing file. These
+  three were referenced by the original MediaTip overlay but never published.
+  The folder is enumerated once and cached until the playing file changes.
+- Log line `MediaTip: scan finished, N song(s), ...` for support requests.
+- `packaging/mpe1.json` and `tools/build_mpe1.py` / `tools/verify_mpe1.py`, so
+  the package is built from the repository like the other plugins.
+
+### Changed
+
+- The window opens immediately and shows `Aktualisiere...` / `Refreshing...`
+  until the scan completes.

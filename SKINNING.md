@@ -99,6 +99,10 @@ Current media:
 #MediaTip.FileName
 #MediaTip.FileSize
 #MediaTip.Date
+#MediaTip.Station
+#MediaTip.DirectoryName
+#MediaTip.DirectorySize
+#MediaTip.DirectoryFileCount
 #MediaTip.AudioCodec
 #MediaTip.AudioType
 #MediaTip.AudioBitRate

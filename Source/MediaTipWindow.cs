@@ -15,6 +15,12 @@ namespace MediaTip
         private ScanResult scan;
         private bool german;
         private System.Windows.Forms.Timer refreshTimer;
+        private volatile bool scanning;
+        private bool destroyed;
+        private string cachedDirectoryPath;
+        private string cachedDirectoryName;
+        private string cachedDirectorySize;
+        private string cachedDirectoryFileCount;
 
         public MediaTipWindow()
         {
@@ -35,6 +41,8 @@ namespace MediaTip
         protected override void OnPageLoad()
         {
             base.OnPageLoad();
+            destroyed = false;
+            scanning = false;
             settings = MediaTipSettings.Load();
             german = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("de", StringComparison.OrdinalIgnoreCase);
             SetTranslations();
@@ -51,6 +59,7 @@ namespace MediaTip
 
         protected override void OnPageDestroy(int newWindowId)
         {
+            destroyed = true;
             if (refreshTimer != null)
             {
                 refreshTimer.Stop();
@@ -62,34 +71,85 @@ namespace MediaTip
 
         private void RunScan(bool reorganize)
         {
+            if (scanning)
+            {
+                return;
+            }
+            scanning = true;
+
             Set("Action", reorganize ? T("Reorganisiere...", "Reorganizing...") : T("Aktualisiere...", "Refreshing..."));
             Set("RefreshAction", T("Prüfe Dateiintegrität...", "Checking file integrity..."));
             Set("ReorganizeAction", string.Empty);
-            GUIWaitCursor.Show();
-            try
+
+            MediaTipSettings activeSettings = settings;
+
+            // Enumerating every media folder and reading tags is far too slow for
+            // the render thread on a real library, so it runs on a worker thread.
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
             {
-                scan = MediaScanner.Scan(settings.Roots, settings.ReadTags);
-                ApplyLibraryProperties(scan);
-                ApplyCurrentMediaProperties();
-                Set("Action", "Idle");
-                Set("RefreshAction", T("Letzte Aktualisierung: ", "Last refresh: ") +
-                    DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss"));
-                if (reorganize)
+                ScanResult result = null;
+                Exception failure = null;
+                try
                 {
-                    Set("ReorganizeAction", T("Musikinformationen neu aufgebaut: ", "Music information rebuilt: ") +
-                        scan.Music + T(" Titel", " songs"));
+                    result = MediaScanner.Scan(activeSettings.Roots, activeSettings.ReadTags);
                 }
+                catch (Exception error)
+                {
+                    failure = error;
+                }
+
+                ScanRequest request = new ScanRequest();
+                request.Result = result;
+                request.Error = failure;
+                request.Reorganize = reorganize;
+                try
+                {
+                    GUIWindowManager.SendThreadCallback(OnScanCompleted, 0, 0, request);
+                }
+                catch
+                {
+                    scanning = false;
+                }
+            });
+        }
+
+        private sealed class ScanRequest
+        {
+            internal ScanResult Result;
+            internal Exception Error;
+            internal bool Reorganize;
+        }
+
+        private int OnScanCompleted(int param1, int param2, object data)
+        {
+            ScanRequest request = data as ScanRequest;
+            scanning = false;
+            if (destroyed || request == null)
+            {
+                return 0;
             }
-            catch (Exception error)
+            if (request.Error != null)
             {
                 Set("Action", "Idle");
-                Set("RefreshAction", T("Fehler: ", "Error: ") + error.Message);
-                Log.Error("MediaTip: " + error);
+                Set("RefreshAction", T("Fehler: ", "Error: ") + request.Error.Message);
+                Log.Error("MediaTip: " + request.Error);
+                return 0;
             }
-            finally
+
+            scan = request.Result;
+            Log.Info("MediaTip: scan finished, " + scan.Music + " song(s), " + scan.Videos +
+                " video(s), " + scan.Pictures + " picture(s), " + scan.TotalBytes + " bytes");
+            ApplyLibraryProperties(scan);
+            ApplyCurrentMediaProperties();
+            Set("Action", "Idle");
+            Set("RefreshAction", T("Letzte Aktualisierung: ", "Last refresh: ") +
+                DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss"));
+            if (request.Reorganize)
             {
-                GUIWaitCursor.Hide();
+                Set("ReorganizeAction", T("Musikinformationen neu aufgebaut: ", "Music information rebuilt: ") +
+                    scan.Music + T(" Titel", " songs"));
             }
+            return 0;
         }
 
         private void ApplyLibraryProperties(ScanResult result)
@@ -269,6 +329,9 @@ namespace MediaTip
             }
             Set("FileSize", size > 0 ? MediaScanner.FormatSize(size) : string.Empty);
 
+            Set("Station", ResolveStation());
+            ApplyDirectoryProperties(file);
+
             string headline = title;
             string image = "mediatip_music.png";
             if (string.IsNullOrEmpty(headline))
@@ -285,6 +348,96 @@ namespace MediaTip
             }
             Set("Headline", headline);
             Set("HeadlineImage", image);
+        }
+
+        /// <summary>
+        /// Name of the TV channel or radio station for the current playback.
+        /// MediaPortal exposes these under different property names depending on
+        /// the playing module, so the first populated one wins.
+        /// </summary>
+        private string ResolveStation()
+        {
+            string[] candidates =
+            {
+                "#TV.Channel.Name",
+                "#TV.Channel",
+                "#Radio.Channel",
+                "#Play.Current.Station"
+            };
+            foreach (string candidate in candidates)
+            {
+                string value = GetProperty(candidate);
+                if (!string.IsNullOrEmpty(value))
+                {
+                    return value;
+                }
+            }
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// Folder of the currently playing file, with its file count and size.
+        /// The values are cached per folder so the periodic refresh does not
+        /// enumerate the directory on every tick.
+        /// </summary>
+        private void ApplyDirectoryProperties(string file)
+        {
+            string path = string.Empty;
+            try
+            {
+                if (!string.IsNullOrEmpty(file))
+                {
+                    FileInfo info = new FileInfo(file);
+                    if (info.Directory != null)
+                    {
+                        path = info.Directory.FullName;
+                    }
+                }
+            }
+            catch
+            {
+                path = string.Empty;
+            }
+
+            if (string.IsNullOrEmpty(path))
+            {
+                cachedDirectoryPath = null;
+                Set("DirectoryName", string.Empty);
+                Set("DirectorySize", string.Empty);
+                Set("DirectoryFileCount", "0");
+                return;
+            }
+
+            if (path != cachedDirectoryPath)
+            {
+                cachedDirectoryPath = path;
+                cachedDirectoryName = Path.GetFileName(path);
+                long bytes = 0;
+                int count = 0;
+                try
+                {
+                    foreach (string entry in Directory.EnumerateFiles(path))
+                    {
+                        try
+                        {
+                            bytes += new FileInfo(entry).Length;
+                            count++;
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+                catch
+                {
+                }
+                cachedDirectorySize = MediaScanner.FormatSize(bytes);
+                cachedDirectoryFileCount = count.ToString(CultureInfo.InvariantCulture);
+            }
+
+            Set("DirectoryName", cachedDirectoryName);
+            Set("DirectorySize", cachedDirectorySize);
+            Set("DirectoryFileCount", cachedDirectoryFileCount);
         }
 
         private static string AudioType(string channels)
