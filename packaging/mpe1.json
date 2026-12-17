@@ -34,30 +34,6 @@
       "dest": "%Skin%\\Backdrop\\MediaTipOverlay.xml"
     },
     {
-      "local": "Skins/DefaultWideHD/MediaTip.xml",
-      "dest": "%Skin%\\DefaultWideHD\\MediaTip.xml"
-    },
-    {
-      "local": "Skins/DefaultWideHD/MediaTipOverlay.xml",
-      "dest": "%Skin%\\DefaultWideHD\\MediaTipOverlay.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080/MediaTip.xml",
-      "dest": "%Skin%\\PureVisionHD 1080\\MediaTip.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080/MediaTipOverlay.xml",
-      "dest": "%Skin%\\PureVisionHD 1080\\MediaTipOverlay.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080 XMAS 2025/MediaTip.xml",
-      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MediaTip.xml"
-    },
-    {
-      "local": "Skins/PureVisionHD 1080 XMAS 2025/MediaTipOverlay.xml",
-      "dest": "%Skin%\\PureVisionHD 1080 XMAS 2025\\MediaTipOverlay.xml"
-    },
-    {
       "local": "Skins/Titan/MediaTip.xml",
       "dest": "%Skin%\\Titan\\MediaTip.xml"
     },
@@ -69,28 +45,28 @@
       "local": "Skins/Generic/MediaTip.xml",
       "dest": "%Skin%\\[DEFAULT]\\MediaTip.xml",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     },
     {
       "local": "Skins/Generic/MediaTipOverlay.xml",
       "dest": "%Skin%\\[DEFAULT]\\MediaTipOverlay.xml",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     },
     {
       "local": "Skins/Generic/Media/MediaTip_focus.png",
       "dest": "%Skin%\\[DEFAULT]\\Media\\MediaTip_focus.png",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     },
     {
       "local": "Skins/Generic/Media/MediaTip_panel.png",
       "dest": "%Skin%\\[DEFAULT]\\Media\\MediaTip_panel.png",
       "type": "GenericSkinFile",
-      "param": "Apollo,Backdrop,DefaultWideHD,PureVisionHD 1080,PureVisionHD 1080 XMAS 2025,Titan",
+      "param": "Apollo,Backdrop,Titan",
       "update": "NeverOverwrite"
     }
   ]
