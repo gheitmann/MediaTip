@@ -37,7 +37,8 @@ installation.
 2. Copy `Plugins\Windows\MediaTip.dll` to
    `<MediaPortal>\plugins\windows\MediaTip.dll`.
 3. Copy the matching `Skins\<skin>\MediaTip.xml` and `MediaTipOverlay.xml` to
-   `<MediaPortal>\skin\<skin>\`.
+   `<MediaPortal>\skin\<skin>\` (layouts are included for all 26 selectable
+   1.39 skins).
 4. Enable **MediaTip** in the MediaPortal plugins list and open it from the
    home or plugins menu.
 5. Open `MENU` and add the folders to scan.
