@@ -36,9 +36,10 @@ installation.
 1. Close MediaPortal.
 2. Copy `Plugins\Windows\MediaTip.dll` to
    `<MediaPortal>\plugins\windows\MediaTip.dll`.
-3. Copy the matching `Skins\<skin>\MediaTip.xml` and `MediaTipOverlay.xml` to
-   `<MediaPortal>\skin\<skin>\` (layouts are included for all 26 selectable
-   1.39 skins).
+3. Use a skin that provides `MediaTip.xml` and `MediaTipOverlay.xml` (Titan,
+   DefaultWideHD and the other maintained MediaPortal 1.39 skins do;
+   third-party skins can add their own layouts using the control contract in
+   `SKINNING.md`).
 4. Enable **MediaTip** in the MediaPortal plugins list and open it from the
    home or plugins menu.
 5. Open `MENU` and add the folders to scan.
@@ -107,6 +108,14 @@ IntegrityStatus, ReportText, FooterText
 
 Requires Windows, .NET Framework 4.x and MediaPortal 1.39 (TagLibSharp is
 provided by MediaPortal).
+
+The build writes `dist\MediaTip-2.1.2-AnyCPU.zip` and
+`dist\MediaTip-2.1.2.mpe1` plus SHA256 files.
+
+## Version
+
+- Package: `2.1.2` (the package ships only `Plugins\Windows\MediaTip.dll`,
+  no `%Skin%` files; the window layouts are maintained in the skin projects)
 
 ## Scope
 

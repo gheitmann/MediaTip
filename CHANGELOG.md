@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.2 – 2026-12-25
+
+### Changed
+
+- The package ships only `Plugins\Windows\MediaTip.dll`; all `%Skin%` entries
+  were removed because the maintained skins own `MediaTip.xml` and
+  `MediaTipOverlay.xml`.
+
 ## 2.1.1 – 2026-12-23
 
 ### Added
