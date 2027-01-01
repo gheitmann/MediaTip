@@ -1,5 +1,13 @@
 # MediaTip for MediaPortal 1.39
 
+## Original project
+
+- Original repository: https://www.team-mediaportal.com/extensions/plugins/music/mediatip
+- Original author(s): Alexander Gola (Micropolis)
+- Licence: No licence information was published in the original extension listing; all rights remain with the author.
+- This repository is an unofficial MediaPortal 1.39 port maintained by the
+  Mediaportal-Plugin-Team. All credit for the original work remains with its authors.
+
 A clean-room AnyCPU media library dashboard for MediaPortal 1. It summarises
 music, video and picture libraries, publishes current playback metadata and
 runs file/tag integrity checks. It keeps the original `#MediaTip.*` properties,
